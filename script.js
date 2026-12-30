@@ -204,3 +204,6 @@ if (field) {
   if ('IntersectionObserver' in window) new IntersectionObserver(l => { seen = l[0].isIntersecting; wake(); }).observe(hero);
   document.fonts.load('500 17px Sometype', '₦0').then(() => { lay(); paint(0); wake(); });
 }
+
+// video page: starting one video pauses the others
+document.addEventListener("play", e => document.querySelectorAll("video").forEach(v => v !== e.target && v.pause()), true);
