@@ -22,7 +22,7 @@
 <main id="main">
 
 <article class="project">
-<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#automation">Automation</a></p><h1>The AI writes, but it never calculates</h1></div></header>
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#ai-automation">AI Automation</a></p><h1>The AI writes, but it never calculates</h1></div></header>
 <div class="wrap opening"><a class="shot" href="../img/ai-sales-report-1.webp" aria-label="Open the picture at full size"><img src="../img/ai-sales-report-1.webp" width="1222" height="1360" alt="A Sales Report That Checks Its Own AI: screenshot "></a>
 <div class="facts"><p class="title">A Sales Report That Checks Its Own AI</p><p>Drop in a weekly sales file and a one-page report is ready about a minute later. Code checks every number the AI writes. Tested on 100 real weeks.</p><p class="note">Built with Python</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/AI-Weekly-Sales-Report">Files on GitHub</a></p></div></div>
 <div class="wrap prose"><section><h2>How it works</h2><ol><li><strong>Check the file.</strong> Missing columns, unreadable dates, two weeks in one file or a file sent twice are refused, with the reason.</li><li><strong>Do the sums</strong> in ordinary Python: sales, orders, returns, best sellers and the change on last week.</li><li><strong>Choose the question.</strong> Fixed rules pick the one thing the manager should look into, such as a large cancelled sale or a sharp fall in orders.</li><li><strong>The AI writes</strong> a headline and three short sentences from the results.</li><li><strong>Code checks the AI.</strong> Every number must be a real result, describe the right thing and move in the right direction. Guessed reasons and missing big changes are rejected too.</li><li><strong>Rewrite or replace.</strong> The AI gets three tries. After that, a plain template writes the summary instead.</li><li><strong>A person reads it.</strong> The report is marked as a draft. Nothing is sent automatically.</li></ol></section><section><h2>How reliable is it?</h2><p>I ran it on 100 real weeks of sales.</p>
@@ -30,19 +30,19 @@
 <p>All 100 AI summaries were also read in full, and no wrong numbers were found.</p>
 <p><strong>Why the AI does not do the sums:</strong> I asked it for 200 percentage changes. It got 118 exactly right. Most of the others were close, but 5 were wrong by more than a full point, and nothing in the answer shows which ones.</p></section><section><h2>What I learned</h2><ul><li><strong>The AI was poor at choosing what matters.</strong> In the first version it also wrote the closing question, and 94 of 99 were about returns, even in a week when one product suddenly brought in £39,982. Now code chooses the question. Over the same 100 weeks it picked eight different topics, and returns came up twice.</li><li><strong>My first checker was not good enough.</strong> It passed 9 misleading summaries out of the first 49. In 7 of them the AI had swapped two correct percentages, so orders got the average order's change and the other way round. Reading the output showed me which rules were missing.</li><li><strong>Correct numbers can still mislead.</strong> One draft said there were "158 orders, average order value up 14.0%" and left out that orders had fallen by 64.3%. Big changes must now be mentioned.</li><li><strong>A better instruction helped as much as a better checker.</strong> Giving the AI a clear sentence pattern stopped most of the swaps.</li></ul></section><section><h2>Things to know before using it</h2><ul><li>The 99 out of 100 comes from weeks I had already used to improve the project, so expect a little less on new data. The fairest test was the version before this one: 51 weeks it had never seen, and 50 passed first time.</li><li>I wrote the planted mistakes, so 1,380 out of 1,380 does not mean it can catch everything.</li><li>The limits in the question rules, such as orders moving by 15% or more, are my own choices. Another business should set its own.</li><li>The sentences follow a fixed pattern, so a template could do much of this writing. AI is worth more where the wording has to change a lot from week to week.</li><li>The very first week has nothing to compare with, so it always uses the template.</li></ul></section></div>
 
-<nav class="next wrap" aria-label="Next project"><a href="fraud.html"><span>Next project</span>130 alerts from 121,817 payments, and 93 were real fraud</a></nav>
+<nav class="next wrap" aria-label="Next project"><a href="delivery-report.html"><span>Next project</span>I damaged 130 AI summaries on purpose. The checker caught all 130</a></nav>
 </article>
 </main>
 <footer id="contact">
 <div class="wrap hire">
 
 <div class="ask"><h2>Work with me</h2>
-<p class="lead">I studied geology, taught Mathematics, and now I analyse data. I look for what is really behind the numbers and explain it simply.</p>
-<p class="did">I have done <a href="../work.html">30 projects</a> in Power BI, SQL, Excel and Python. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data and build automations. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">35 projects</a> in Power BI, SQL, Excel and Python. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
 <p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
 <div class="ways">
 <a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
-<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>joyjacob22</a>
+<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>Joy Jacob</a>
 <a href="https://github.com/Techsis-22"><span>GitHub</span>Techsis-22</a>
 </div></div>
 </div>

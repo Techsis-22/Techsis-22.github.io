@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Delivery Report That Updates Itself, Jacob Onyinyechi Joy</title>
+<meta name="description" content="Drop in a month&#x27;s file, and a one-page report updates in Excel or Google Sheets. AI writes the summary, and code checks every number in it.">
+<meta property="og:title" content="A Delivery Report That Updates Itself, Jacob Onyinyechi Joy">
+<meta property="og:description" content="Drop in a month&#x27;s file, and a one-page report updates in Excel or Google Sheets. AI writes the summary, and code checks every number in it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techsis-22.github.io/work/delivery-report.html">
+<meta property="og:image" content="https://techsis-22.github.io/img/delivery-report-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d10">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../index.html">Jacob Onyinyechi Joy</a><nav aria-label="Main"><a class="work" href="../work.html" aria-current=page>Work</a><a class="tools" href="../index.html#tools">Tools</a><a class="about" href="../about.html">About</a><a class="github" href="https://github.com/Techsis-22">GitHub</a><a class="reach" href="#contact">Contact</a></nav></header>
+<main id="main">
+
+<article class="project">
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#ai-automation">AI Automation</a></p><h1>I damaged 130 AI summaries on purpose. The checker caught all 130</h1></div></header>
+<div class="wrap opening"><a class="shot" href="../img/delivery-report-1.webp" aria-label="Open the picture at full size"><img src="../img/delivery-report-1.webp" width="1500" height="1159" alt="A Delivery Report That Updates Itself: screenshot "></a>
+<div class="facts"><p class="title">A Delivery Report That Updates Itself</p><p>Drop in a month&#x27;s file, and a one-page report updates in Excel or Google Sheets. AI writes the summary, and code checks every number in it.</p><p class="note">Built with Excel, Google Sheets, JavaScript, Python</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/AI-Automated-Delivery-Report">Files on GitHub</a></p></div></div>
+<div class="wrap prose"><section><h2>How it works</h2><ol><li><strong>Check the file.</strong> Missing columns, unreadable dates and repeated lines are found first. A damaged file is refused, and the log says why.</li><li><strong>Work out the numbers.</strong> Ordinary formulas do this. Choose any month in the yellow cell and the whole page changes.</li><li><strong>AI writes the summary.</strong> It is given about ten finished figures, not the raw data.</li><li><strong>A checker reads the AI's words.</strong> Each number must match a real figure and be used for the right thing. Reasons and guesses are rejected.</li><li><strong>Rewrite or replace.</strong> The AI gets three tries. After that, or when the AI is busy, fixed sentences are used, so the report always arrives.</li></ol>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col"></th><th scope="col">Excel</th><th scope="col">Google Sheets</th></tr></thead><tbody><tr><td>Starts when</td><td>you double-click <code>Update report.cmd</code></td><td>you use the menu, or each morning by itself</td></tr><tr><td>AI</td><td>a small free model on the computer (Qwen3 4B, through Ollama)</td><td>Google Gemini, on the free plan</td></tr><tr><td>Where figures go</td><td>they stay on the computer</td><td>about ten summary figures go to Google</td></tr></tbody></table></div>
+<p>Both versions use the same file of rules, <a href="https://github.com/Techsis-22/AI-Automated-Delivery-Report/blob/main/rules/rules.js"><code>rules/rules.js</code></a>, so their numbers cannot drift apart.</p></section><section><h2>Tests</h2><ul><li><strong>Excel formulas:</strong> all 33 months match a separate calculation, with no formula errors.</li><li><strong>The checker:</strong> I damaged 130 summaries on purpose, with wrong digits, wrong directions and swapped routes. It caught all 130.</li><li><strong>The AI:</strong> the local model wrote 12 past months. 11 passed the checker on the first try, and 1 fell back to fixed sentences. I also read all 12 against the true figures and found no wrong number. I improved the instructions and the checker on these same months, so results on new data may be a little worse. Every sentence is in <a href="https://github.com/Techsis-22/AI-Automated-Delivery-Report/blob/main/results/ai-test.txt"><code>results/ai-test.txt</code></a>.</li><li><strong>Google Sheets:</strong> run in a real account with the same files. The July and August 2015 reports matched the Excel ones. When Google's AI was busy, the program waited and tried again.</li></ul></section><section><h2>What went wrong, and what I changed</h2><ul><li><strong>The checker missed a mistake.</strong> The AI wrote that 9 direct lines were late. The true number was 0, and 9 was the total for both routes. Now a sentence about a route or country may only use that route's or country's numbers.</li><li><strong>The local AI got stuck.</strong> Forcing a strict answer format made the small model run on with blank space. Asking for the same layout in plain words fixed it.</li><li><strong>Google's AI was often busy.</strong> The program now uses a lighter model first, tries again, and keeps the old words if all tries fail.</li></ul></section><section><h2>Limits</h2><ul><li>The deliveries are real but old (2012 to 2015). They stand in for a company's monthly files.</li><li>The checker tests numbers, directions, routes and country names. It cannot judge every possible sentence, so a person should read the report before sharing it.</li><li>A month has about 100 lines, so one bad shipment can move the on-time rate by several points.</li><li>The report shows where deliveries were late, not why.</li></ul></section></div>
+
+<nav class="next wrap" aria-label="Next project"><a href="lead-automation.html"><span>Next project</span>Every new lead gets a score, a reason and a drafted reply</a></nav>
+</article>
+</main>
+<footer id="contact">
+<div class="wrap hire">
+
+<div class="ask"><h2>Work with me</h2>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data and build automations. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">35 projects</a> in Power BI, SQL, Excel and Python. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
+<div class="ways">
+<a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
+<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>Joy Jacob</a>
+<a href="https://github.com/Techsis-22"><span>GitHub</span>Techsis-22</a>
+</div></div>
+</div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>
