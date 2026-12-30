@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads and Customer Onboarding, Jacob Onyinyechi Joy</title>
+<meta name="description" content="A practice automation in n8n with made-up people. It scores leads with fixed rules, waits for a person to approve each reply, and finds customers who are stuck.">
+<meta property="og:title" content="Leads and Customer Onboarding, Jacob Onyinyechi Joy">
+<meta property="og:description" content="A practice automation in n8n with made-up people. It scores leads with fixed rules, waits for a person to approve each reply, and finds customers who are stuck.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techsis-22.github.io/work/lead-automation.html">
+<meta property="og:image" content="https://techsis-22.github.io/img/lead-automation-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d10">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../index.html">Jacob Onyinyechi Joy</a><nav aria-label="Main"><a class="work" href="../work.html" aria-current=page>Work</a><a class="tools" href="../index.html#tools">Tools</a><a class="about" href="../about.html">About</a><a class="github" href="https://github.com/Techsis-22">GitHub</a><a class="reach" href="#contact">Contact</a></nav></header>
+<main id="main">
+
+<article class="project">
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#ai-automation">AI Automation</a></p><h1>Every new lead gets a score, a reason and a drafted reply</h1></div></header>
+<div class="wrap opening"><a class="shot" href="../img/lead-automation-1.webp" aria-label="Open the picture at full size"><img src="../img/lead-automation-1.webp" width="1200" height="675" alt="Leads and Customer Onboarding: screenshot "></a>
+<div class="facts"><p class="title">Leads and Customer Onboarding</p><p>A practice automation in n8n with made-up people. It scores leads with fixed rules, waits for a person to approve each reply, and finds customers who are stuck.</p><p class="note">Built with n8n, JavaScript</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/Lead-and-Onboarding-Automation">Files on GitHub</a></p></div></div>
+<div class="wrap prose"><section><h2>What it does</h2><div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Workflow</th><th scope="col">Job</th></tr></thead><tbody><tr><td>0. Set up tables</td><td>Creates the three tables where results are saved</td></tr><tr><td>1. Lead generation</td><td>Tidies each lead, drops repeats, scores it, gives the reason and drafts the messages</td></tr><tr><td>2. Customer onboarding</td><td>Decides if each customer is new, on track, stuck, needs a person or finished</td></tr><tr><td>3. Approve replies</td><td>A page where a person edits, approves or rejects each drafted reply</td></tr><tr><td>4. Daily customer check</td><td>Runs at 9:00 each day and finds customers who have become stuck</td></tr><tr><td>5. Failure alert</td><td>Writes a task saying what broke and why</td></tr><tr><td>Run everything</td><td>Runs 0, 1 and 2 with one click</td></tr></tbody></table></div></section><section><h2>What happens in the practice run</h2><p>Eight made-up form entries become seven leads, because one person sent the form twice.</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Result</th><th scope="col">Leads</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>Strong</td><td>2</td><td>Sales alert, and a reply waits for approval</td></tr><tr><td>Medium</td><td>2</td><td>Follow-up emails if they agreed to them, otherwise a person answers</td></tr><tr><td>Weak</td><td>2</td><td>Saved only</td></tr><tr><td>Check</td><td>1</td><td>The email address is wrong, so a person checks it</td></tr></tbody></table></div>
+<p>One lead started a trial, so it moves into onboarding by itself. The whole run writes 18 messages and tasks. Running it again adds nothing twice.</p></section><section><h2>Safety choices</h2><ul><li>A person approves every sales reply.</li><li>People who did not agree to marketing emails do not get a follow-up series.</li><li>Every lead's score comes with its reason.</li><li>When an automatic run fails, the team gets a task.</li></ul></section><section><h2>Not built yet</h2><p>A real AI model, real email, and links to a customer list and team chat.</p></section></div>
+
+<nav class="next wrap" aria-label="Next project"><a href="interview-coach.html"><span>Next project</span>It interviews you out loud, and notices a wrong figure</a></nav>
+</article>
+</main>
+<footer id="contact">
+<div class="wrap hire">
+
+<div class="ask"><h2>Work with me</h2>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data and build automations. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">35 projects</a>, from Power BI dashboards and SQL to AI automations. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
+<div class="ways">
+<a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
+<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>Joy Jacob</a>
+<a href="https://github.com/Techsis-22"><span>GitHub</span>Techsis-22</a>
+</div></div>
+</div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>

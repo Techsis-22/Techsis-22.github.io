@@ -22,7 +22,7 @@
 <main id="main">
 
 <article class="project">
-<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#cloud">Cloud and web</a></p><h1>One question went from reading 7.69 GB to 0.013 GB</h1></div></header>
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#data-systems">Data Systems and Forecasting</a></p><h1>One question went from reading 7.69 GB to 0.013 GB</h1></div></header>
 <div class="wrap opening"><a class="shot" href="../img/chicago-taxis-1.webp" aria-label="Open the picture at full size"><img src="../img/chicago-taxis-1.webp" width="1500" height="842" alt="Chicago Taxis in the Cloud: report page 1"></a>
 <div class="facts"><p class="title">Chicago Taxis in the Cloud</p><p>Is an airport fare worth the wait? A public table of 211.7 million trips, organised so that each question costs far less to answer.</p><p class="note">Built with BigQuery, Power BI</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/Chicago-Taxi-Cloud-Analytics">Files on GitHub</a></p></div></div>
 <div class="wrap prose"><section><h2>What I found</h2><ul><li><strong>Queue for up to about an hour.</strong> The average fare is $39.79 from O'Hare and $14.11 downtown. After 60 to 77 minutes of waiting, downtown pays more per hour.</li><li><strong>About half of the airport waits are longer than 75 minutes.</strong> The average is 83 minutes, against 24 downtown.</li><li><strong>4am to 7am pays best per hour,</strong> although there are few trips then.</li></ul></section><section><h2>What the cloud work saved</h2><p>I asked the same question of the public table and of my organised copy. Both gave the same answers.</p>
@@ -30,15 +30,15 @@
 <p>BigQuery charges by the amount of data read, so this matters. Building the copy read 39.6 GB once, which pays for itself after six questions like this one.</p>
 <p><strong>A trap I found:</strong> the free version of BigQuery deletes data stored by date once it is over 60 days old. I tested it with 3,510 trips from 2023, and none were kept. I split the table by month number instead.</p></section><section><h2>Limits</h2><ul><li><strong>Why 2023:</strong> the table has no trips from October 2019 to late March 2022, and May 2022 has only two days.</li><li>Trip times are rounded to 15 minutes, so one wait is rough. Averages over many trips are more reliable.</li><li>A wait is the gap since the taxi's last trip. It can include driving to the pickup or a short break.</li><li>Tips, fuel and other costs are not included. Cash tips are rarely recorded.</li><li>I removed trips under a minute or over 4 hours, over 100 miles, or with a fare of zero or above $250. That left 6,073,268 of 6,430,021 trips.</li></ul></section></div>
 <div class="more-shots wrap"><a class="shot" href="../img/chicago-taxis-2.webp" aria-label="Open the picture at full size"><img src="../img/chicago-taxis-2.webp" width="1500" height="842" alt="Chicago Taxis in the Cloud: report page 2" loading=lazy></a></div>
-<nav class="next wrap" aria-label="Next project"><a href="supply-chain.html"><span>Next project</span>The most reliable route overall was the least reliable one in Nigeria</a></nav>
+<nav class="next wrap" aria-label="Next project"><a href="stridepot.html"><span>Next project</span>Reach your step goal, and your own money moves into savings</a></nav>
 </article>
 </main>
 <footer id="contact">
 <div class="wrap hire">
 
 <div class="ask"><h2>Work with me</h2>
-<p class="lead">I studied geology, taught Mathematics, and now I analyse data. I look for what is really behind the numbers and explain it simply.</p>
-<p class="did">I have done <a href="../work.html">30 projects</a> in Power BI, SQL, Excel and Python. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data and build automations. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">35 projects</a>, from Power BI dashboards and SQL to AI automations. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
 <p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
 <div class="ways">
 <a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
