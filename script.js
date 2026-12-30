@@ -1,45 +1,37 @@
-// Work page: filter by what I do and by tool. The address keeps the choice, so a filtered view can be shared.
+// Work page: filter by layer and tool. The address keeps the choice, so a filtered view can be shared.
 const chips = [...document.querySelectorAll('.chips button')];
 if (chips.length) {
   const tool = document.getElementById('tool'), count = document.getElementById('count'), none = document.querySelector('.none');
-  const cards = [...document.querySelectorAll('.wall > li')];
-  const ROWS = [[7, 5], [4, 4, 4], [5, 7], [6, 6]];  // twelve columns wide
-  let kind = '';
-  // Large and small pictures take turns. No row is ever left with a gap, except when only one project is showing.
-  const arrange = list => {
-    for (let at = 0, r = 0; at < list.length; r++) {
-      const left = list.length - at;
-      let row = ROWS[r % ROWS.length];
-      if (left === 1) row = [7];
-      else if (left === 2 || left === 4) row = row.length === 2 ? row : [6, 6];
-      else if (left === 3) row = [4, 4, 4];
-      row.forEach((w, n) => { const c = list[at + n]; c.style.setProperty('--w', w); c.classList.toggle('small', row.length === 3); });
-      at += row.length;
-    }
-  };
+  const groups = [...document.querySelectorAll('.group')];
+  let layer = '';
   const show = (save = true) => {
-    const want = tool.value.replaceAll(' ', '');
-    const seen = cards.filter(c => {
-      const ok = (!kind || c.dataset.kind.split(' ').includes(kind)) && (!want || c.dataset.tools.split(' ').includes(want));
-      c.hidden = !ok;
-      return ok;
-    });
-    arrange(seen);
-    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.kind === kind));
-    none.hidden = seen.length > 0;
-    count.textContent = kind || want ? `Showing ${seen.length} ${seen.length === 1 ? 'project' : 'projects'}` : count.dataset.all;
-    if (save) history.replaceState(null, '', location.pathname + (tool.value ? '?tool=' + encodeURIComponent(tool.value) : '') + (kind ? '#' + kind : ''));
+    const want = tool.value.replace(' ', '');
+    let seen = 0;
+    for (const g of groups) {
+      let here = 0;
+      for (const card of g.querySelectorAll('.cards > li')) {
+        const ok = (!layer || g.dataset.layer === layer) && (!want || card.dataset.tools.split(' ').includes(want));
+        card.hidden = !ok;
+        here += ok;
+      }
+      g.hidden = !here;
+      seen += here;
+    }
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.layer === layer));
+    none.hidden = seen > 0;
+    count.textContent = layer || want ? `Showing ${seen} ${seen === 1 ? 'project' : 'projects'}` : '';
+    if (save) history.replaceState(null, '', location.pathname + (tool.value ? '?tool=' + encodeURIComponent(tool.value) : '') + (layer ? '#' + layer : ''));
   };
   const read = () => {
     const h = location.hash.slice(1);
-    kind = chips.some(c => c.dataset.kind === h) ? h : '';
+    layer = groups.some(g => g.dataset.layer === h) ? h : '';
     const t = new URLSearchParams(location.search).get('tool');
     tool.value = [...tool.options].some(o => o.value === t) ? t : '';
     show(false);
   };
-  chips.forEach(c => c.addEventListener('click', () => { kind = c.dataset.kind; show(); }));
+  chips.forEach(c => c.addEventListener('click', () => { layer = c.dataset.layer; show(); }));
   tool.addEventListener('change', () => show());
-  document.getElementById('clear').addEventListener('click', () => { kind = ''; tool.value = ''; show(); });
+  document.getElementById('clear').addEventListener('click', () => { layer = ''; tool.value = ''; show(); });
   addEventListener('hashchange', () => { if (location.hash !== '#contact') read(); });
   read();
 }
