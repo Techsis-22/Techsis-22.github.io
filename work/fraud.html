@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Detection Pipeline, Jacob Onyinyechi Joy</title>
+<meta name="description" content="Real card payments, scored hour by hour. On 16 hours it had never seen, it caught 93 of 135 frauds.">
+<meta property="og:title" content="Fraud Detection Pipeline, Jacob Onyinyechi Joy">
+<meta property="og:description" content="Real card payments, scored hour by hour. On 16 hours it had never seen, it caught 93 of 135 frauds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techsis-22.github.io/work/fraud.html">
+<meta property="og:image" content="https://techsis-22.github.io/img/fraud-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d10">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../index.html">Jacob Onyinyechi Joy</a><nav aria-label="Main"><a class="work" href="../work.html" aria-current=page>Work</a><a class="tools" href="../index.html#tools">Tools</a><a class="about" href="../about.html">About</a><a class="github" href="https://github.com/Techsis-22">GitHub</a><a class="reach" href="#contact">Contact</a></nav></header>
+<main id="main">
+
+<article class="project">
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#automation">Automation</a></p><h1>130 alerts from 121,817 payments, and 93 were real fraud</h1></div></header>
+<div class="wrap opening"><a class="shot" href="../img/fraud-1.webp" aria-label="Open the picture at full size"><img src="../img/fraud-1.webp" width="1500" height="619" alt="Fraud Detection Pipeline: screenshot "></a>
+<div class="facts"><p class="title">Fraud Detection Pipeline</p><p>Real card payments, scored hour by hour. On 16 hours it had never seen, it caught 93 of 135 frauds.</p><p class="note">Built with Python, SQL Server</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/Fraud-Detection-Pipeline">Files on GitHub</a></p></div></div>
+<div class="wrap prose"><section><h2>The result</h2><p>I ran it on 16 hours of payments it had never seen:</p>
+<ul><li><strong>130 alerts from 121,817 payments.</strong> The team checks about 1 payment in 940.</li><li><strong>93 of the 130 alerts (72%) were real fraud.</strong></li><li><strong>It caught 93 of 135 frauds (69%),</strong> and 60% of the money involved.</li><li><strong>Checking the 130 largest payments instead would have caught none.</strong> Fraud here usually hides in small amounts: half were under 10.</li></ul></section><section><h2>Why &quot;99.8% accurate&quot; means nothing here</h2><p>Only 1 payment in 600 is fraud. A system that never raises an alert would be 99.8% accurate and catch nothing. So I measure two things instead: <strong>how many frauds were caught</strong>, and <strong>how many alerts were worth checking</strong>.</p></section><section><h2>How I kept the test fair</h2><p>The data covers 48 hours, used in strict time order:</p>
+<ol><li><strong>First 24 hours:</strong> learn what fraud looks like.</li><li><strong>Next 8 hours:</strong> choose the method and the alarm level.</li><li><strong>Last 16 hours:</strong> the test, used once.</li></ol>
+<p>The confirmed frauds sit in a separate table. The pipeline never reads it, just as a real bank would not know the answers yet.</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Method</th><th scope="col">Score on the 8 tuning hours (1 is perfect)</th></tr></thead><tbody><tr><td><strong>Logistic regression (chosen)</strong></td><td><strong>0.841</strong></td></tr><tr><td>Random forest</td><td>0.817</td></tr><tr><td>Boosted trees</td><td>0.804</td></tr><tr><td>Largest payments first</td><td>0.005</td></tr></tbody></table></div>
+<p>The simplest method won. It is also the fastest and the easiest to explain.</p></section><section><h2>What I would recommend</h2><ol><li><strong>Start with alerts for people to review, not automatic blocking.</strong> About 1 alert in 4 is a good customer.</li><li><strong>Study the 42 missed frauds.</strong> They include the largest one, of 2,126.</li><li><strong>Retrain often.</strong> I aimed for 80% of alerts to be real fraud and got 72%, because fraud changes from one day to the next.</li></ol></section><section><h2>Limits</h2><ul><li>The data covers two days in September 2013, so it cannot show weekly or seasonal patterns.</li><li>The bank hid the meaning of 28 of the 29 measurements for privacy. I can show that a payment looks risky, but not explain why in everyday words.</li><li>With 135 frauds in the test, the true catch rate could reasonably be anywhere from about 61% to 76%.</li><li>The payments are real, but the hour-by-hour arrival is a replay of a file, not a live feed.</li></ul></section></div>
+
+<nav class="next wrap" aria-label="Next project"><a href="live-sales.html"><span>Next project</span>All 4,229 orders counted once, even after a shutdown</a></nav>
+</article>
+</main>
+<footer id="contact">
+<div class="wrap hire">
+
+<div class="ask"><h2>Work with me</h2>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">30 projects</a> in Power BI, SQL, Excel and Python. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
+<div class="ways">
+<a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
+<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>joyjacob22</a>
+<a href="https://github.com/Techsis-22"><span>GitHub</span>Techsis-22</a>
+</div></div>
+</div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>

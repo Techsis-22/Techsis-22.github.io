@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Sales Screen, Jacob Onyinyechi Joy</title>
+<meta name="description" content="A live sales screen that updates every 3 seconds and spots trouble in a shop within minutes. The six shops are simulated, so the counting can be proved.">
+<meta property="og:title" content="Real-Time Sales Screen, Jacob Onyinyechi Joy">
+<meta property="og:description" content="A live sales screen that updates every 3 seconds and spots trouble in a shop within minutes. The six shops are simulated, so the counting can be proved.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techsis-22.github.io/work/live-sales.html">
+<meta property="og:image" content="https://techsis-22.github.io/img/live-sales-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d10">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../index.html">Jacob Onyinyechi Joy</a><nav aria-label="Main"><a class="work" href="../work.html" aria-current=page>Work</a><a class="tools" href="../index.html#tools">Tools</a><a class="about" href="../about.html">About</a><a class="github" href="https://github.com/Techsis-22">GitHub</a><a class="reach" href="#contact">Contact</a></nav></header>
+<main id="main">
+
+<article class="project">
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#automation">Automation</a></p><h1>All 4,229 orders counted once, even after a shutdown</h1></div></header>
+<div class="wrap opening"><a class="shot" href="../img/live-sales-1.webp" aria-label="Open the picture at full size"><img src="../img/live-sales-1.webp" width="1146" height="636" alt="Real-Time Sales Screen: screenshot "></a>
+<div class="facts"><p class="title">Real-Time Sales Screen</p><p>A live sales screen that updates every 3 seconds and spots trouble in a shop within minutes. The six shops are simulated, so the counting can be proved.</p><p class="note">Built with Python, SQL Server, Power BI</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/Real-Time-Sales-Analytics">Files on GitHub</a></p></div></div>
+<div class="wrap prose"><section><h2>How it works</h2><div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Part</th><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Simulate</td><td><a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/simulator.py"><code>simulator.py</code></a></td><td>Sends one shop day in 3 minutes, with faults and two hidden problems</td></tr><tr><td>Process</td><td><a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/processor.py"><code>processor.py</code></a>, <a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/sql/02_process.sql"><code>sql/02_process.sql</code></a></td><td>Handles new messages twice a second and raises alerts</td></tr><tr><td>Show</td><td><a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/realtime-sales.pbix"><code>realtime-sales.pbix</code></a>, <a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/sql/03_report_views.sql"><code>sql/03_report_views.sql</code></a></td><td>The live screen, which reads straight from SQL Server</td></tr><tr><td>Test</td><td><a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/test_live.py"><code>test_live.py</code></a>, <a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/test_alerts.py"><code>test_alerts.py</code></a>, <a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/test_screen.py"><code>test_screen.py</code></a>, <a href="https://github.com/Techsis-22/Real-Time-Sales-Analytics/blob/main/sql/04_checks.sql"><code>sql/04_checks.sql</code></a></td><td>Marks the system against what was really sent</td></tr></tbody></table></div></section><section><h2>Does it work?</h2><h3>Nothing lost, nothing counted twice</h3>
+<p>I shut the processor down without warning in the middle of the day, then started it again:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col"></th><th scope="col">Really sent</th><th scope="col">System recorded</th></tr></thead><tbody><tr><td>Orders</td><td>4,229</td><td>4,229</td></tr><tr><td>Sales</td><td>₦34,586,800</td><td>₦34,586,800</td></tr><tr><td>Messages sent twice</td><td>83</td><td>83</td></tr><tr><td>Broken messages</td><td>17</td><td>17</td></tr></tbody></table></div>
+<h3>It catches trouble</h3>
+<p>Two problems are hidden in the live day: Kano stops selling at 13:00, as if its card machines failed, and Lagos triples its orders at 17:00. I tested the alert rule on 200 new simulated days:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Kano going silent</td><td>Caught on 100 of 100 days, usually after 20 shop minutes</td></tr><tr><td>Lagos surge</td><td>Caught on 100 of 100 days, usually after 15 shop minutes</td></tr><tr><td>False alarms</td><td>6 in 100 ordinary days</td></tr></tbody></table></div>
+<p>My first rule gave almost one false alarm a day, because it judged shops on too few orders. It now judges a shop only when at least 20 orders would be usual in 30 minutes.</p>
+<h3>The screen stays fast</h3>
+<p>The first version froze. The live screen and the incoming sales were blocking each other, and waiting requests piled up until the server was full. I turned on a SQL Server setting (read committed snapshot) that lets the screen read the last saved version while new sales are being written. The whole screen now usually reads in 0.03 seconds during a live day, and stayed under 0.2 seconds while a large save was still open.</p></section><section><h2>Design choices</h2><ul><li><strong>The inbox comes first.</strong> Messages wait there safely if the processor stops.</li><li><strong>One order, one row.</strong> The order number is the primary key, so a repeat cannot be saved.</li><li><strong>All or nothing.</strong> Each batch is saved completely or not at all.</li><li><strong>Rejected messages are kept,</strong> so someone can find out what went wrong.</li><li><strong>Compared with a usual day.</strong> Low sales at 09:30 are normal. The same number at 18:00 is not.</li></ul></section><section><h2>Limits</h2><ul><li>The sales are simulated, so the figures say nothing about real shops. Real problems would be messier than the two I planted.</li><li>In quiet hours the smaller shops are not judged, because too few orders are expected.</li><li>"Usual" is an average of the past 14 days. A real shop would also need to allow for weekends and holidays.</li><li>It runs on one computer and handles about 24 messages a second in the demo. A large chain would need a message service such as Kafka or Azure Event Hubs.</li></ul></section></div>
+
+<nav class="next wrap" aria-label="Next project"><a href="chatbot.html"><span>Next project</span>A chatbot that cannot make things up</a></nav>
+</article>
+</main>
+<footer id="contact">
+<div class="wrap hire">
+
+<div class="ask"><h2>Work with me</h2>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">30 projects</a> in Power BI, SQL, Excel and Python. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
+<div class="ways">
+<a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
+<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>joyjacob22</a>
+<a href="https://github.com/Techsis-22"><span>GitHub</span>Techsis-22</a>
+</div></div>
+</div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>
