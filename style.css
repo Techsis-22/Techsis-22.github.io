@@ -93,6 +93,10 @@ del.waiting{background-size:0 .09em}
 .shot{display:block;overflow:hidden;border-radius:8px;background:var(--deep)}
 .shot img{width:100%}
 
+.book{background:var(--deep);padding-block:clamp(56px,7vw,104px);margin-bottom:clamp(56px,7vw,104px)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:2.4rem clamp(2rem,6vw,6rem);align-items:center}
+.book .cover{display:block;transition:transform .3s var(--ease)}.book .cover:hover{transform:translateY(-6px)}.book .cover img{width:100%;border-radius:6px}
+.book h2{max-width:11em}.book .lead{max-width:32em;margin:1.4rem 0 1.8rem;color:#e0d2d7}.book .actions{display:flex;flex-wrap:wrap;gap:.8rem 1rem;margin-bottom:1.2rem}
 .selected{padding-block:0 clamp(56px,7vw,104px)}
 .rows{margin-top:28px}
 .rows a{display:grid;grid-template-columns:minmax(0,430px) 1fr 1.1fr;gap:36px;align-items:center;padding:24px 0;border-top:1px solid var(--line);text-decoration:none}
@@ -177,7 +181,7 @@ footer .button.quiet{box-shadow:inset 0 0 0 1.5px #ecd3da}footer .actions{margin
 .clips h2{font-size:1.5rem;line-height:1.15;letter-spacing:-.025em;margin:1.1rem 0 .4rem}.clips .note{margin-top:.5rem}
 .head .lead{max-width:34em;margin-top:1.4rem}.head .lead+.actions{margin-top:1.8rem}.also{margin-top:.6rem}
 
-@media (max-width:60rem){
+@media (max-width:60rem){.book .wrap{grid-template-columns:minmax(0,1fr)}.book .cover{max-width:20rem}
 .clips{grid-template-columns:1fr 1fr}
 .console,.home .hire,.proof,.skills,.opening,.meet,.record,.prose section{grid-template-columns:minmax(0,1fr)}
 .prose section>:not(h2){grid-column:1}
