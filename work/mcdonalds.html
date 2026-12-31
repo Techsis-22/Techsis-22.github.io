@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Goes Wrong at McDonald&#x27;s?, Jacob Onyinyechi Joy</title>
+<meta name="description" content="I cleaned 33,396 Google reviews of McDonald&#x27;s restaurants in the US, removed thousands of repeated rows and grouped what unhappy customers complain about. The complaints are drawn as a box of fries.">
+<meta property="og:title" content="What Goes Wrong at McDonald&#x27;s?, Jacob Onyinyechi Joy">
+<meta property="og:description" content="I cleaned 33,396 Google reviews of McDonald&#x27;s restaurants in the US, removed thousands of repeated rows and grouped what unhappy customers complain about. The complaints are drawn as a box of fries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techsis-22.github.io/work/mcdonalds.html">
+<meta property="og:image" content="https://techsis-22.github.io/img/mcdonalds-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d10">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../index.html">Jacob Onyinyechi Joy</a><nav aria-label="Main"><a class="work" href="../work.html" aria-current=page>Work</a><a class="tools" href="../index.html#tools">Tools</a><a class="about" href="../about.html">About</a><a class="github" href="https://github.com/Techsis-22">GitHub</a><a class="reach" href="#contact">Contact</a></nav></header>
+<main id="main">
+
+<article class="project">
+<header class="head"><div class="wrap"><p class="crumb"><a href="../work.html#data-analysis">Data Analysis</a></p><h1>Slow service is the top complaint, but rude service makes people angriest</h1></div></header>
+<div class="wrap opening"><a class="shot" href="../img/mcdonalds-1.webp" aria-label="Open the picture at full size"><img src="../img/mcdonalds-1.webp" width="1500" height="843" alt="What Goes Wrong at McDonald&#x27;s?: report page 1"></a>
+<div class="facts"><p class="title">What Goes Wrong at McDonald&#x27;s?</p><p>I cleaned 33,396 Google reviews of McDonald&#x27;s restaurants in the US, removed thousands of repeated rows and grouped what unhappy customers complain about. The complaints are drawn as a box of fries.</p><p class="note">Built with Power BI, Python</p><p class="actions"><a class="button quiet" href="https://github.com/Techsis-22/McDonalds-Review-Analysis">Files on GitHub</a></p></div></div>
+<div class="wrap prose"><section><h2>What the reviews say</h2><ul><li><strong>Slow service is the top complaint.</strong> It comes up in 29% of unhappy written reviews (1 or 2 stars).</li><li><strong>Rude or bad service makes people angriest.</strong> 88% of those reviews give one star, against 76% of all unhappy reviews.</li><li><strong>The ice cream machine joke is mostly a joke.</strong> About 1 in 100 unhappy reviews mention it.</li><li><strong>The restaurant matters more than the menu.</strong> Penn Station, New York averages 3.7 stars. 8th Avenue, 300 metres away, averages 3.0.</li><li><strong>Ratings slipped three years in a row,</strong> from 3.33 to 3.08.</li></ul></section><section><h2>How the data was cleaned</h2><p>The file has 33,396 rows, but it is two downloads joined together, so many restaurants appear twice. Keeping the longer copy of each left 28,741 rows. Four restaurants with three reviews each were then left out. <code>clean.py</code> does all of this.</p></section><section><h2>Things to know before using it</h2><ul><li>Complaints are found by key words. 37% of unhappy reviews matched none, and one review can match several.</li><li>The restaurant inside Macy's has only 60 reviews, so treat its 1.9 as a rough guide.</li><li>One restaurant's address is cut off in the source, so it is listed that way.</li><li>These are 36 restaurants that happen to be in the file, not a fair sample of all McDonald's.</li><li>"Three years ago" is counted from when the reviews were collected, by June 2023.</li></ul></section></div>
+<div class="more-shots wrap"><a class="shot" href="../img/mcdonalds-2.webp" aria-label="Open the picture at full size"><img src="../img/mcdonalds-2.webp" width="1500" height="843" alt="What Goes Wrong at McDonald&#x27;s?: report page 2" loading=lazy></a></div>
+<nav class="next wrap" aria-label="Next project"><a href="emails.html"><span>Next project</span>About half of the sales would have happened without the emails</a></nav>
+</article>
+</main>
+<footer id="contact">
+<div class="wrap hire">
+
+<div class="ask"><h2>Work with me</h2>
+<p class="lead">I studied geology, taught Mathematics, and now I analyse data and build automations. I look for what is really behind the numbers and explain it simply.</p>
+<p class="did">I have done <a href="../work.html">36 projects</a>, from Power BI dashboards and SQL to AI automations. In one, I <a href="../work/audit.html">checked a management report</a> and found its profit was about ₦2 million too high. In another, I led a team of four to a hackathon win with a <a href="../work/responsible-ai.html">dashboard on AI in 39 African countries</a>.</p>
+<p class="actions"><a class="button light" href="mailto:Jacobjoyonyi@gmail.com">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
+<div class="ways">
+<a href="mailto:Jacobjoyonyi@gmail.com"><span>Email</span>Jacobjoyonyi@gmail.com</a>
+<a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>Joy Jacob</a>
+<a href="https://github.com/Techsis-22"><span>GitHub</span>Techsis-22</a>
+</div></div>
+</div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>
